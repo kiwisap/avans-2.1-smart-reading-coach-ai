@@ -45,7 +45,7 @@ leesmaterialen aanraden en per materiaal uitleggen waarom het past.
 | Beter dan zonder AI | hitrate@5 en AUC tegen de regels en populariteit (notebook 06) | hitrate@5 0.33 tegen 0.17 (regels) en 0.24 (populariteit); AUC 0.83 tegen 0.64 |
 | Persoonlijk | AUC per student boven 0.75 | 0.79 |
 | Eerlijk | AUC per leesniveau, leeftijd en taalniveau verschilt hooguit 0.05 van het gemiddelde | 0.80 tot 0.86 bij een gemiddelde van 0.83 |
-| Gevarieerd | Vijf titels lijken weinig op elkaar; een groot deel van de catalogus wordt aangeraden | Gelijkenis binnen het advies bijna gehalveerd door de variatiestap; 41% van de catalogus komt in een advies (notebook 08) |
+| Gevarieerd | Vijf titels lijken weinig op elkaar; een groot deel van de catalogus wordt aangeraden | Gelijkenis binnen het advies een derde lager door de variatiestap; 40% van de catalogus komt in een advies (notebook 08) |
 | Uitlegbaar | Elk advies heeft een uitleg die klopt met de reden | Verhaaltje van Bo, opgebouwd uit de kenmerken van het model |
 | Gebruikt in de praktijk | Aandeel tips van Bo dat op de leeslijst komt en gelezen wordt | Wordt gemeten in de app (`advice_suggestions`), nog geen echte data |
 
@@ -156,11 +156,11 @@ gevarieerd is.
 
 | Waarde | Risico | Maatregel in het prototype |
 | --- | --- | --- |
-| Autonomie | Student volgt blind het advies, of krijgt iets anders dan hij vroeg | Advies is een suggestie, de catalogus blijft vrij te doorzoeken; het advies toont alleen de soorten tekst die de student zelf koos |
+| Autonomie | Student volgt blind het advies, of krijgt iets anders dan hij vroeg | Advies is een suggestie, de catalogus blijft vrij te doorzoeken; het advies toont alleen de soorten tekst die de student zelf koos; met *Niet voor mij* klikt hij een tip weg; veren en badges kunnen uit |
 | Transparantie | Student snapt niet waarom | Bij elke aanbeveling vertelt Bo in een paar zinnen waarom het past, opgebouwd uit de kenmerken die het model echt gebruikte; de docent ziet ook de losse redenen |
 | Diversiteit | Filterbubbel: steeds hetzelfde genre | Variatiestap (maximal marginal relevance) en een licht uitdagend niveau wordt beloond |
 | Eerlijkheid | Slechter advies voor een groep | Notebook 06 meet de AUC per leesniveau, leeftijd en taalniveau; verschillen zijn klein, B1 en C1 iets lager |
-| Populariteitsbias | Populaire boeken worden nog populairder | Populariteit is maar een van de kenmerken; catalogusdekking wordt gemeten (41% van de catalogus komt bij minstens één student in de top 5) |
+| Populariteitsbias | Populaire boeken worden nog populairder | Populariteit is maar een van de kenmerken; catalogusdekking wordt gemeten (40% van de catalogus komt bij minstens één student in de top 5) |
 | Menselijk toezicht | Fout advies zonder correctie | Docent ziet het advies en kan een titel op de leeslijst zetten; regels als terugval |
 | Groei | Te makkelijk of te moeilijk | Materiaal meer dan een niveau boven de student wordt nooit aangeraden |
 

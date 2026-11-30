@@ -29,6 +29,7 @@ belangrijk is.
 | **Sterren van vergelijkbare leerlingen.** "Leerlingen met een profiel zoals jij gaven dit gemiddeld 4,5 van de 5 sterren." | Verhaaltje (backend) | Sociale bevestiging, en de student ziet dat zijn eigen sterren ook anderen helpen. |
 | **Bo zegt het als hij offline is.** "Ik ben even offline, dus deze tips komen van vaste regels." | Adviespagina | Transparant over wanneer het advies niet van AI komt. |
 | **Bo is een AI en kan het mis hebben.** Vaste zin onder het advies, plus "Over Bo" in het profiel: wat Bo is, dat hij geen naam of e-mail ziet, dat de docent het advies kan zien. | Adviespagina, profiel | AI geletterdheid voor studenten, in hun eigen taal. |
+| **Zeggen dat een tip niet past.** Met *Niet voor mij* klikt de student een tip weg, met een optionele reden. Bo bevestigt het ("Oké, deze laat ik voortaan weg") en de tip komt niet terug. Een misklik is ongedaan te maken. | Adviespagina | De student heeft regie, en de uitleg werkt twee kanten op: Bo legt uit, de student legt uit wat er niet klopte. |
 | **Waarom een titel niet meer verschijnt.** "Bo laat geen titels zien die al op je leeslijst staan." | Adviespagina | De student snapt waarom het advies verandert. |
 
 ## 3. Wat de docent ziet
@@ -36,6 +37,9 @@ belangrijk is.
 * **Hetzelfde advies als de student, met dezelfde uitleg**, op de pagina van de leerling. Zo kan de docent het gesprek
   voeren over waarom een titel getipt is.
 * **De losse redenen** achter elk advies zitten in de API (`reasons`), naast het verhaaltje.
+* **Wat niet aansloeg.** De statistieken tonen hoe vaak tips met *Niet voor mij* werden weggeklikt en waarom (te moeilijk,
+  te lang, onderwerp, al gelezen). Zo ziet de docent waar het advies mist.
+* **Wie aandacht nodig heeft.** De leerlingenlijst zet leerlingen die 14 dagen of langer niets deden bovenaan.
 * **Helpt het advies?** Op de leerlingenpagina ziet de docent hoeveel tips van Bo op een leeslijst kwamen, hoeveel daarvan
   gelezen zijn en hoe ze beoordeeld werden, apart voor het AI model en de vaste regels. Zo is het effect van de AI zelf ook
   uitlegbaar: niet "vertrouw het model", maar "kijk wat het doet".
@@ -54,7 +58,7 @@ belangrijk is.
 * **Leesvaardigheid en kansengelijkheid.** In PISA 2025 kon 39% van de Nederlandse 15-jarigen niet goed genoeg lezen om
   mee te doen in de samenleving. Een advies dat lezen leuker maakt, is daar een klein stukje van de oplossing. Juist MBO en
   NT2 studenten hebben daar baat bij.
-* **Geen filterbubbel.** Een recommender kan iemand steeds hetzelfde laten lezen. De variatiestap halveert bijna hoe sterk de
+* **Geen filterbubbel.** Een recommender kan iemand steeds hetzelfde laten lezen. De variatiestap verlaagt met een derde hoe sterk de
   vijf titels op elkaar lijken, zonder dat het advies minder raak wordt (notebook 08). De catalogus blijft altijd vrij te
   doorzoeken.
 * **Geen oordeel over de student.** Het systeem voorspelt geen niveau en geeft geen cijfer. Het leesniveau geeft de student
@@ -65,7 +69,7 @@ belangrijk is.
 
 ## 6. Wat nog beter kan
 
-* De student kan nu niet zeggen *waarom* hij een tip niet wil ("te moeilijk", "onderwerp niet leuk"). Die feedback zou de
-  uitleg en het model sterker maken.
+* De redenen bij *Niet voor mij* gaan nu alleen als *afgewezen* naar het model. Met genoeg echte data kan het model ook
+  leren van de reden zelf (een tip die te moeilijk was, zegt iets anders dan een onderwerp dat niet aanspreekt).
 * De uitleg is getest met mijn eigen ogen, niet met studenten op niveau 2F. Een korte test met een paar studenten
   (begrijpen ze de zinnen, vertrouwen ze het advies meer dan zonder uitleg?) is de volgende stap.

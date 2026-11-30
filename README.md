@@ -218,9 +218,9 @@ validatiecurve voor het aantal bomen), daarna de instellingen rond het model, é
 student echt ziet: het aantal buren van item KNN, de drempel voor het uitbreiden van interesses, de diepte van de
 synoniemen, de sterkte van de variatiestap en het niveaufilter. Tegenover een random forest met standaardinstellingen,
 zonder variatiestap en zonder synoniemen ging de hitrate@5 van 0.25 naar 0.33, en lijken de vijf titels in een advies
-bijna de helft minder op elkaar. Eén keuze kost bewust iets: het advies toont alleen de soorten tekst die de student
-kiest (wie alleen boeken wil, krijgt boeken). Op deze data kost dat twee treffers; notebook 08 laat zien waarom ik het
-toch doe.
+een derde minder op elkaar, en gaan meer titels over de onderwerpen die de student zelf opgaf. Eén keuze kost bewust iets:
+het advies toont alleen de soorten tekst die de student kiest (wie alleen boeken wil, krijgt boeken). Op deze data kost
+dat één treffer; notebook 08 laat zien waarom ik het toch doe.
 
 Na elke training staan de actuele cijfers in `models/metrics.json`.
 

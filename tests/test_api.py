@@ -117,3 +117,19 @@ def test_retrain_twice_at_once_is_refused(client, monkeypatch) -> None:
 def test_retrain_needs_the_api_key(client, monkeypatch) -> None:
     monkeypatch.setenv("AI_API_KEY", "geheim")
     assert client.post("/api/admin/retrain").status_code == 401
+
+
+def test_a_dismissed_tip_does_not_come_back(client) -> None:
+    first = client.post("/api/recommendations", json={"profile": PROFILE, "count": 3}).json()["recommendations"][0]
+    history = [{"key": first["key"], "status": "dismissed"}]
+    again = client.post("/api/recommendations", json={"profile": PROFILE, "history": history, "count": 5}).json()
+    assert first["key"] not in [item["key"] for item in again["recommendations"]]
+
+
+def test_medium_length_allows_a_thin_book(client, model) -> None:
+    from api.mapping import to_student_profile
+    from api.schemas import Profile
+
+    profile = to_student_profile(Profile(**PROFILE), model)
+    shortest_book = model.materials.loc[model.materials["type"] == "boek", "reading_minutes"].min()
+    assert profile.max_minutes is not None and profile.max_minutes >= shortest_book

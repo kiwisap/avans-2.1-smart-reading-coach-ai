@@ -75,6 +75,7 @@ class HybridRecommender:
     narrower_depth: int = NARROWER_DEPTH
     interest_min_lift: float = 2.0
     respect_material_types: bool = True  # a design choice, its cost is measured in notebook 08
+    topic_bonus: float = 0.05  # extra score for a text about one of the student's own subjects (notebook 08)
     materials: pd.DataFrame = field(init=False)
     vocabulary: Vocabulary = field(init=False)
     synonyms: dict[str, list[Related]] = field(init=False)
@@ -224,7 +225,10 @@ class HybridRecommender:
         chosen_kind = allowed & (features["type_match"] == 1.0)
         if self.respect_material_types and chosen_kind.sum() >= n:
             allowed = chosen_kind
-        candidates = scores[allowed].sort_values(ascending=False)
+        # The model often cannot tell the best titles apart (scores within a few hundredths). The
+        # student's own subjects then decide: they told us what they like, so they should see it.
+        ranking = scores + self.topic_bonus * (features["interest_hits"] > 0)
+        candidates = ranking[allowed].sort_values(ascending=False)
         chosen = self._diversify(candidates, n)
 
         by_code = self.materials.set_index("catalog_code", drop=False)

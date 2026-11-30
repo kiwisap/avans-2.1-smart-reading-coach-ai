@@ -79,3 +79,13 @@ def test_clean_materials_has_valid_values(data) -> None:
 def test_interactions_point_to_existing_materials(data) -> None:
     assert data.interactions["catalog_code"].isin(data.materials["catalog_code"]).all()
     assert set(data.interactions["positive"].unique()) <= {0, 1}
+
+
+def test_lengths_come_from_the_reading_times_in_the_catalog() -> None:
+    from reading_coach.vocabulary import learn_lengths
+
+    minutes = pd.Series([5, 10, 15, 20, 120, 200, 300, 400, 600])
+    lengths = learn_lengths(minutes)
+    assert lengths["short"] == 20  # the longest short text
+    assert 120 <= lengths["medium"] <= 300  # a thin long text
+    assert lengths["long"] is None

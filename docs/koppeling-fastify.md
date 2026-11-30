@@ -41,13 +41,15 @@ service.
   `languageLevel` (`2F`, `3F+`, `2F-3F`); materiaaltypes en onderwerpen die het model niet kent, worden genegeerd in plaats
   van geweigerd. Welke types en genres het model kent, staat in `GET /api/model`.
 * `history` komt uit de leeslijst. Fastify zoekt bij elk `bookId` het `key` veld van het boek in MongoDB op. `status` is
-  `read` of `unread` zoals in de app; de service zet die om naar de interactietypes uit de dataset (*gelezen* en
-  *opgeslagen*). Een interactietype uit de dataset zelf (`geliket`, `afgewezen`, ...) mag ook. `rating` (1 tot 5) is
+  `read` of `unread` zoals in de app, of `dismissed` voor een tip die de leerling met *Niet voor mij* wegklikte; de
+  service zet die om naar de interactietypes uit de dataset (*gelezen*, *opgeslagen* en *afgewezen*). Een afgewezen
+  titel komt niet meer terug en telt als negatief signaal. Een interactietype uit de dataset zelf (`geliket`, `afgewezen`, ...) mag ook. `rating` (1 tot 5) is
   optioneel: dat zijn de sterren die de leerling gaf nadat Bo ernaar vroeg.
 * `count` is 3 tot 5.
 
 Twee velden uit het profiel bestaan niet in de dataset en worden daarom in `api/mapping.py` vertaald: `desiredLength`
-naar een aantal minuten en `readingGoal` naar een genre (*plezier* naar fictie, *leren* en *werk* naar informatief). Dat
+naar een aantal minuten (hoe lang *kort* en *middel* zijn, leert het model uit de leestijden in de catalogus) en
+`readingGoal` naar een genre (*plezier* naar fictie, *leren* en *werk* naar informatief). Dat
 zijn afspraken tussen de app en het model, geen catalogusdata. Kent het model zo'n genre niet, dan valt die voorkeur weg.
 
 ## Wat krijgt Fastify terug?

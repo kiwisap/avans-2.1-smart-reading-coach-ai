@@ -1,4 +1,4 @@
-max_level_gap,precision@5,recall@5,ndcg@5,hitrate@5,auc_test_interactions,auc_per_student,advice_hitrate@5,advice_precision@5,similarity_within_advice,catalog_coverage
-0.5,0.072,0.241,0.169,0.333,0.827,0.789,0.309,0.064,0.018,0.407
-1.0,0.072,0.241,0.169,0.333,0.827,0.789,0.309,0.064,0.018,0.407
-1.5,0.072,0.241,0.169,0.333,0.827,0.789,0.309,0.064,0.018,0.407
+max_level_gap,precision@5,recall@5,ndcg@5,hitrate@5,auc_test_interactions,auc_per_student,advice_hitrate@5,advice_precision@5,similarity_within_advice,share_about_own_subjects,catalog_coverage
+0.5,0.072,0.241,0.169,0.333,0.827,0.789,0.309,0.064,0.021,0.594,0.396
+1.0,0.072,0.241,0.169,0.333,0.827,0.789,0.309,0.064,0.021,0.594,0.396
+1.5,0.072,0.241,0.169,0.333,0.827,0.789,0.309,0.064,0.021,0.594,0.396

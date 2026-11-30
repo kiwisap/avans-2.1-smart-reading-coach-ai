@@ -68,8 +68,8 @@ sequenceDiagram
 
     S->>FE: opent "Advies van Bo"
     FE->>API: GET /api/advice (JWT)
-    API->>PG: leesprofiel, leeslijst, sterren, sterren van vergelijkbare leerlingen
-    API->>MG: keys van de titels op de leeslijst
+    API->>PG: leesprofiel, leeslijst, weggeklikte tips, sterren van vergelijkbare leerlingen
+    API->>MG: keys van de titels op de leeslijst en de weggeklikte tips
     API->>AI: POST /api/recommendations (profiel, geschiedenis als keys, count 5)
     alt AI antwoordt op tijd
         AI-->>API: 5 titels met score, redenen en verhaaltje
@@ -92,8 +92,9 @@ Wat ik hierbij bewust zo gekozen heb:
   het over en zegt Bo eerlijk dat hij even offline is. Dat is het *circuit breaker* idee in zijn simpelste vorm.
 * **Het contract wordt gecontroleerd.** `aiClient` keurt een antwoord af dat niet de verwachte vorm heeft, en fouten van
   beide services zijn *problem details* (RFC 9457), zodat ze op dezelfde manier worden afgehandeld.
-* **Het advies verandert mee.** Titels op de leeslijst komen nooit terug; sterren van vergelijkbare leerlingen schuiven
-  een titel op of halen hem eruit.
+* **Het advies verandert mee.** Titels op de leeslijst en tips die de student met *Niet voor mij* wegklikte komen nooit
+  terug; een weggeklikte tip gaat als *afgewezen* naar het model. Sterren van vergelijkbare leerlingen schuiven een
+  titel op of halen hem eruit.
 
 ## 3. Trainen en de catalogus bijhouden
 

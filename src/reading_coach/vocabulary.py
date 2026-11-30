@@ -122,6 +122,27 @@ def positive_interactions(scores: dict[str, float]) -> set[str]:
     return {kind for kind, score in scores.items() if score >= config.POSITIVE_SCORE}
 
 
+def learn_lengths(minutes: pd.Series) -> dict[str, float | None]:
+    """How long 'short', 'medium' and 'long' are in this catalog, in reading minutes.
+
+    The catalog has two groups: short texts (articles, blogs) and long ones (books, poetry
+    collections). The largest gap in the reading times (on a log scale) separates them.
+    'short' is the longest short text; 'medium' is a thin long text, the first quarter of the
+    long group; 'long' has no limit. A new kind of short text moves the borders along.
+    """
+    values = np.sort(np.log(minutes.dropna().astype(float).clip(lower=1).to_numpy()))
+    if len(values) < 4:
+        return {"short": None, "medium": None, "long": None}
+    gaps = np.diff(values)
+    split = int(np.argmax(gaps)) + 1
+    short, long_part = np.exp(values[:split]), np.exp(values[split:])
+    return {
+        "short": float(np.ceil(short.max())),
+        "medium": float(np.ceil(np.quantile(long_part, 0.25))),
+        "long": None,
+    }
+
+
 @dataclass
 class Vocabulary:
     """The catalog words the model was trained with."""
@@ -133,6 +154,7 @@ class Vocabulary:
     languages: list[str] = field(default_factory=list)
     default_language: str = ""
     interaction_scores: dict[str, float] = field(default_factory=dict)
+    length_minutes: dict[str, float | None] = field(default_factory=dict)
 
     @classmethod
     def learn(cls, materials: pd.DataFrame, interactions: pd.DataFrame) -> "Vocabulary":
@@ -148,6 +170,7 @@ class Vocabulary:
             languages=sorted(materials["language"].dropna().unique()),
             default_language=str(materials["language"].mode().iat[0]),
             interaction_scores=learn_interaction_scores(interactions),
+            length_minutes=learn_lengths(materials["reading_minutes"]),
         )
 
     @property

@@ -38,6 +38,7 @@ CURRENT = {
     "narrower_depth": 1,
     "max_level_gap": 1.0,
     "respect_material_types": True,
+    "topic_bonus": 0.05,
 }
 
 
@@ -56,12 +57,15 @@ def advice_metrics(model: HybridRecommender, data: SplitData, n: int = 5) -> dic
     hits: list[float] = []
     precisions: list[float] = []
     similarities: list[float] = []
+    on_topic: list[float] = []
     shown: set[str] = set()
     for _, student in data.students.iterrows():
         sid = student["student_id"]
         own = train_by_student.get_group(sid) if sid in train_by_student.groups else data.train.iloc[0:0]
         history = dict(zip(own["catalog_code"], own["preference_score"]))
-        codes = [item.catalog_code for item in model.recommend(model.profile_of(student), history, n=n)]
+        advice = model.recommend(model.profile_of(student), history, n=n)
+        codes = [item.catalog_code for item in advice]
+        on_topic.append(float(np.mean([item.features["interest_hits"] > 0 for item in advice])) if advice else 0.0)
         shown.update(codes)
         positions = [model.content.index[code] for code in codes]
         if len(positions) > 1:
@@ -78,6 +82,7 @@ def advice_metrics(model: HybridRecommender, data: SplitData, n: int = 5) -> dic
         "advice_hitrate@5": float(np.mean(hits)),
         "advice_precision@5": float(np.mean(precisions)),
         "similarity_within_advice": float(np.mean(similarities)),
+        "share_about_own_subjects": float(np.mean(on_topic)),
         "catalog_coverage": len(shown) / len(model.materials),
     }
 

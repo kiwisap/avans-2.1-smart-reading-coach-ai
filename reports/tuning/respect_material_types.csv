@@ -1,3 +1,3 @@
-respect_material_types,precision@5,recall@5,ndcg@5,hitrate@5,auc_test_interactions,auc_per_student,advice_hitrate@5,advice_precision@5,similarity_within_advice,catalog_coverage
-False,0.072,0.241,0.169,0.333,0.827,0.789,0.333,0.072,0.017,0.404
-True,0.072,0.241,0.169,0.333,0.827,0.789,0.309,0.064,0.018,0.407
+respect_material_types,precision@5,recall@5,ndcg@5,hitrate@5,auc_test_interactions,auc_per_student,advice_hitrate@5,advice_precision@5,similarity_within_advice,share_about_own_subjects,catalog_coverage
+False,0.072,0.241,0.169,0.333,0.827,0.789,0.321,0.069,0.02,0.716,0.407
+True,0.072,0.241,0.169,0.333,0.827,0.789,0.309,0.064,0.021,0.594,0.396

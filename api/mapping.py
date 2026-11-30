@@ -12,12 +12,10 @@ from reading_coach.hybrid import HybridRecommender, Recommendation
 
 from .schemas import HistoryItem, Profile, RecommendationOut
 
-# The reading list of the app knows 'unread' (saved for later) and 'read'. These are the
-# interaction types in the dataset that mean the same.
-STATUS_TO_INTERACTION = {"unread": "opgeslagen", "read": "gelezen"}
-
-# How long a text may take, per answer in the reading profile. None means no limit.
-DESIRED_LENGTH_TO_MINUTES: dict[str, int | None] = {"short": 20, "medium": 90, "long": None}
+# The reading list of the app knows 'unread' (saved for later) and 'read'; a tip the student
+# waved away with "niet voor mij" is 'dismissed'. These are the interaction types in the dataset
+# that mean the same.
+STATUS_TO_INTERACTION = {"unread": "opgeslagen", "read": "gelezen", "dismissed": "afgewezen"}
 
 # The reading goal of the app points to the kind of text that suits it: reading for fun
 # fits stories, learning and work fit informative texts. For language practice anything goes.
@@ -38,7 +36,8 @@ def to_student_profile(profile: Profile, model: HybridRecommender) -> StudentPro
         interests=[topic.strip().lower() for topic in profile.topics if topic.strip()],
         material_types=types,
         preferred_genre=genre if genre in vocabulary.genres else None,
-        max_minutes=DESIRED_LENGTH_TO_MINUTES[profile.desiredLength],
+        # How long short, medium and long are comes from the catalog (Vocabulary.length_minutes).
+        max_minutes=vocabulary.length_minutes.get(profile.desiredLength),
         preferred_language=profile.language or vocabulary.default_language,
     )
 
