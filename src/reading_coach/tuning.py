@@ -37,6 +37,7 @@ CURRENT = {
     "interest_min_lift": 2.0,
     "narrower_depth": 1,
     "max_level_gap": 1.0,
+    "respect_material_types": True,
 }
 
 

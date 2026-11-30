@@ -152,18 +152,30 @@ class ContentModel:
             return np.zeros(len(self.codes))
         return cosine_similarity(profile, self.matrix).ravel()
 
-    def interest_matches(self, interests: list[str], code: str) -> list[str]:
-        """Which interests of the student the text of a material really mentions, by name or synonym."""
+    def interest_matches(
+        self,
+        interests: list[str],
+        code: str,
+        synonyms: dict[str, list[str]] | None = None,
+    ) -> list[str]:
+        """Which interests of the student the text of a material really mentions, by name or synonym.
+
+        synonyms: the terms that count for each interest; by default all related terms the
+        expander knows (same and narrower meaning). The explanation passes only the terms with
+        the same meaning, so Bo never claims a match that rests on a loose link.
+        """
         position = self.index.get(code)
         if position is None:
             return []
         words = self.stem_sets[position]
+        related = self.expander.synonyms if synonyms is None else synonyms
         return [
             interest
             for interest in interests
             if interest.strip()
             and any(
-                stems_overlap(stems_of(term), words) for term in [interest, *self.expander.synonyms_of(interest)]
+                stems_overlap(stems_of(term), words)
+                for term in [interest, *related.get(interest.strip().lower(), [])]
             )
         ]
 

@@ -66,3 +66,32 @@ def test_model_beats_random_on_held_out_interactions(data) -> None:
     scorers = make_scorers(model, train, data.students)
     table = evaluate_rankings({name: scorers[name] for name in [RANDOM, HYBRID]}, model, data.students, train, test)
     assert table.loc[HYBRID, "auc_test_interactions"] > table.loc[RANDOM, "auc_test_interactions"] + 0.1
+
+
+def test_a_student_who_only_wants_books_gets_books(model) -> None:
+    # The reading goal "work" points to informative texts, which are mostly articles. The
+    # chosen kind of text still wins.
+    profile = StudentProfile(
+        reading_level="2F",
+        interests=["jongeren"],
+        material_types=["boek"],
+        preferred_genre="informatief",
+        max_minutes=90,
+    )
+    advice = model.recommend(profile, n=5)
+    assert [item.type for item in advice] == ["boek"] * 5
+
+
+def test_other_kinds_fill_the_advice_when_there_are_too_few(model) -> None:
+    rare = model.materials["type"].value_counts().index[-1]
+    profile = StudentProfile(reading_level="3F+", interests=[], material_types=[rare])
+    advice = model.recommend(profile, n=5)
+    assert len(advice) == 5
+    assert any(item.type != rare for item in advice)
+
+
+def test_the_story_does_not_pretend_an_interest_matches(model) -> None:
+    profile = StudentProfile(reading_level="2F", interests=["ruimtevaart"], material_types=["boek"])
+    for item in model.recommend(profile, n=3):
+        assert "ruimtevaart" not in item.motivation
+        assert "denk dat het goed bij je past" not in item.motivation

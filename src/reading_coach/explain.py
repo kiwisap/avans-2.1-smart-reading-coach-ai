@@ -83,10 +83,6 @@ def explain(
             code,
         )
         facts.append((3.0 + len(interest_hits), f"Het gaat over {topics}, iets waar je interesse in hebt."))
-    elif links:
-        interest, terms = next(iter(links.items()))
-        opening = f"Je houdt van {interest}, en dit gaat over {join_words(terms[:2])}: dat past daar mooi bij."
-        facts.append((2.5, f"Het gaat over {join_words(terms[:2])}, iets wat vaak samengaat met {interest}."))
     elif features["history_sim"] > STRONG_HISTORY_MATCH:
         opening = "Dit lijkt op wat je eerder goed vond."
         facts.append((2.0, "Het lijkt op materiaal dat je eerder goed vond."))
@@ -96,10 +92,25 @@ def explain(
     elif features["cf_knn"] > STRONG_TASTE_MATCH:
         opening = "Lezers met een smaak zoals die van jou waren hier enthousiast over."
         facts.append((1.8, "Studenten met een vergelijkbare smaak waardeerden dit hoog."))
+    elif features["genre_match"] == 1.0:
+        # No subject of the student, but the kind of text he is looking for (from his reading goal).
+        genre = str(material["genre"])
+        opening = f"Het is {genre}, en dat is precies het soort tekst dat je zoekt."
+        facts.append((1.5, f"Het genre ({genre}) past bij waarom je leest."))
     elif themes:
-        opening = f"Dit gaat over {join_words(themes[:2])}, en ik denk dat het goed bij je past."
+        # Honest: this one is not about the student's interests, it is a chance to try something new.
+        opening = (
+            f"Dit gaat over {join_words(themes[:2])}. Dat staat niet bij je onderwerpen, "
+            "maar misschien ontdek je er iets nieuws mee."
+        )
     else:
-        opening = "Ik denk dat dit goed bij je past."
+        opening = "Dit staat niet bij je onderwerpen, maar misschien ontdek je er iets nieuws mee."
+
+    # A theme that often comes with an interest in the catalog is a signal for the model, but too
+    # loose a link to tell the student "this is about your interest". It is a fact for the teacher.
+    if links and not interest_hits:
+        interest, terms = next(iter(links.items()))
+        facts.append((1.2, f"In de catalogus komt {join_words(terms[:2])} vaak voor bij teksten over {interest}."))
 
     # 2. Whether it is doable: level and reading time in one sentence.
     difference = features["level_diff"]
@@ -131,10 +142,10 @@ def explain(
 
     # 3. A last nudge: students with the same taste, earlier favourites or a high rating.
     closing = ""
-    if (interest_hits or links) and features["cf_knn"] > STRONG_TASTE_MATCH:
+    if interest_hits and features["cf_knn"] > STRONG_TASTE_MATCH:
         closing = "Bovendien vonden lezers met een smaak zoals die van jou het goed."
         facts.append((1.8, "Studenten met een vergelijkbare smaak waardeerden dit hoog."))
-    elif (interest_hits or links) and features["history_sim"] > STRONG_HISTORY_MATCH:
+    elif interest_hits and features["history_sim"] > STRONG_HISTORY_MATCH:
         closing = "Het lijkt ook op wat je eerder goed vond."
         facts.append((2.0, "Het lijkt op materiaal dat je eerder goed vond."))
     rating = material.get("avg_rating")

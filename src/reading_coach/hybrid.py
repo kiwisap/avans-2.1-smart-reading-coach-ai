@@ -74,6 +74,7 @@ class HybridRecommender:
     diversity: float = 0.25
     narrower_depth: int = NARROWER_DEPTH
     interest_min_lift: float = 2.0
+    respect_material_types: bool = True  # a design choice, its cost is measured in notebook 08
     materials: pd.DataFrame = field(init=False)
     vocabulary: Vocabulary = field(init=False)
     synonyms: dict[str, list[Related]] = field(init=False)
@@ -217,6 +218,12 @@ class HybridRecommender:
         allowed = features["level_diff"] <= self.max_level_gap
         if exclude_seen:
             allowed &= ~features.index.isin(list(history))
+        # The kinds of text the student chose are a wish, not a hint: the model may weigh the
+        # genre heavier, but a student who only wants books gets books. Only when there are not
+        # enough of them, other kinds fill the advice.
+        chosen_kind = allowed & (features["type_match"] == 1.0)
+        if self.respect_material_types and chosen_kind.sum() >= n:
+            allowed = chosen_kind
         candidates = scores[allowed].sort_values(ascending=False)
         chosen = self._diversify(candidates, n)
 
@@ -224,7 +231,8 @@ class HybridRecommender:
         results: list[Recommendation] = []
         for code in chosen:
             material = by_code.loc[code]
-            hits = self.content.interest_matches(profile.interests, code)
+            # Only a match by name or by a word with the same meaning counts in the story.
+            hits = self.content.interest_matches(profile.interests, code, self.same_meaning())
             explanation = explain(
                 profile,
                 material,
@@ -249,6 +257,13 @@ class HybridRecommender:
                 )
             )
         return results
+
+    def same_meaning(self) -> dict[str, list[str]]:
+        """Per term, the catalog themes with the same meaning (not the narrower ones)."""
+        return {
+            term: [item.term for item in related if item.relation == "synonym"]
+            for term, related in getattr(self, "synonyms", {}).items()
+        }
 
     def related_themes(self, interests: list[str], material: pd.Series) -> dict[str, list[str]]:
         """Per interest, the themes of this material that the catalog links to that interest."""

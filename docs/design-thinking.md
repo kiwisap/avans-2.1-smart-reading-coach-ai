@@ -70,6 +70,7 @@ Per iteratie: wat er niet goed ging, waar dat vandaan kwam, wat ik heb veranderd
 | 7 | Interesses als *kunstmatige intelligentie* vonden geen materiaal, omdat de catalogus *AI* zegt | Eigen test met de adviezen uit notebook 07 | Synoniemen geleerd uit een woordenboek (Open Multilingual Wordnet) | Artikelen over AI komen nu in het advies; de hitrate@5 steeg (notebook 08) |
 | 8 | De inlog- en registratiepagina's waren kaal | `[invullen]` | Bo reageert op wat de student invult | `[invullen]` |
 | 9 | Een student die inlogde op een docentpagina zag een lege pagina; de navigatie verdween bij scrollen; het instellingenpaneel schokte | Eigen test | Doorsturen naar de catalogus, vaste navigatiebalk, rustigere animatie | Opgelost, e2e test toegevoegd |
+| 10 | Een student die alleen boeken wilde en "voor werk of studie" las, kreeg online artikelen, met uitleg als "dit gaat over rechtsstaat, ik denk dat het goed bij je past" | Eigen test op de live app | Het advies toont alleen de gekozen soorten tekst (zolang er genoeg zijn); Bo noemt een onderwerp alleen als het echt in de tekst staat en zegt het eerlijk als een titel buiten je onderwerpen valt | Alleen boeken in het advies; de prijs (twee treffers op de testdata) staat in notebook 08 |
 
 **Wat ik nog wil testen** (een korte test met 3 tot 5 studenten is genoeg om de grootste problemen te vinden):
 

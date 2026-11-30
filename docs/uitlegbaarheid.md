@@ -22,6 +22,7 @@ belangrijk is.
 | Oplossing | Waar | Waarom zo |
 | --- | --- | --- |
 | **Een verhaaltje van Bo per advies.** "Het gaat over vriendschap, en daar lees jij graag over. Het is een boek op 2F, precies jouw niveau, en met ongeveer 40 minuten leestijd past het in de tijd die je hebt." | Adviespagina | Een lijst met kenmerken voelt als een formulier. Een paar zinnen in de stem van Bo lezen makkelijker, ook op niveau 2F. |
+| **Eerlijk als iets niet bij een interesse past.** Raakt een titel geen van je onderwerpen, dan zegt Bo dat: "Dit gaat over rechtsstaat en grondrechten. Dat staat niet bij je onderwerpen, maar misschien ontdek je er iets nieuws mee." Bo noemt alleen een onderwerp als het in de tekst staat of als een woord met dezelfde betekenis erin staat. | `explain.py` | Een uitleg die een verband suggereert dat er niet is, kost meer vertrouwen dan hij oplevert. |
 | **De uitleg komt uit het model zelf.** Elke zin hoort bij een kenmerk dat het model echt gebruikte: overeenkomst met een interesse, niveauverschil, leestijd, gelijkenis met eerdere favorieten, smaak van vergelijkbare lezers. | `explain.py` | Een generatief taalmodel zou mooie, maar mogelijk verzonnen redenen kunnen geven. Deze uitleg kan niet liegen over de reden. |
 | **Eerlijk over moeilijkheid en lengte.** "Net iets uitdagender dan 2F en dus goed om van te groeien", "al is het langer dan je wilde, in ongeveer 5 keer heb je het uit". | Verhaaltje | Ook een minder passend punt wordt benoemd, zodat de student niet verrast wordt. |
 | **Synoniemen in de taal van de student.** Kiest een student *kunstmatige intelligentie* en heeft een artikel het thema *AI*, dan zegt Bo "het gaat over kunstmatige intelligentie", niet "AI". | `synonyms.py`, `explain.py` | De uitleg sluit aan bij de woorden die de student zelf koos. |
@@ -53,13 +54,13 @@ belangrijk is.
 * **Leesvaardigheid en kansengelijkheid.** In PISA 2025 kon 39% van de Nederlandse 15-jarigen niet goed genoeg lezen om
   mee te doen in de samenleving. Een advies dat lezen leuker maakt, is daar een klein stukje van de oplossing. Juist MBO en
   NT2 studenten hebben daar baat bij.
-* **Geen filterbubbel.** Een recommender kan iemand steeds hetzelfde laten lezen. De variatiestap halveert hoe sterk de
+* **Geen filterbubbel.** Een recommender kan iemand steeds hetzelfde laten lezen. De variatiestap halveert bijna hoe sterk de
   vijf titels op elkaar lijken, zonder dat het advies minder raak wordt (notebook 08). De catalogus blijft altijd vrij te
   doorzoeken.
 * **Geen oordeel over de student.** Het systeem voorspelt geen niveau en geeft geen cijfer. Het leesniveau geeft de student
   zelf op. Daarmee blijft het een hulpmiddel en geen beoordelaar (zie de risicoanalyse in `docs/ai-verantwoording.md`).
 * **Privacy van jongeren.** Het model ziet geen naam, e-mail of id en geen gevoelige kenmerken zoals afkomst of thuistaal.
-* **Menselijke regie.** De student beslist wat hij leest, de docent kan bijsturen door zelf een titel op de leeslijst te
+* **Menselijke regie.** De student beslist wat hij leest, en het advies volgt zijn keuzes: wie alleen boeken wil, krijgt boeken, de docent kan bijsturen door zelf een titel op de leeslijst te
   zetten, en als de AI uitvalt nemen begrijpelijke regels het over.
 
 ## 6. Wat nog beter kan
