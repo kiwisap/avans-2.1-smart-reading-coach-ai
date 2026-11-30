@@ -25,7 +25,7 @@ log = logging.getLogger(__name__)
 
 WORDNET_PACKAGES = ("wordnet", "omw-2.0")  # English wordnet plus the Open Multilingual Wordnet
 DUTCH = "nld"
-NARROWER_DEPTH = 1  # chosen with the offline evaluation (train.py)
+NARROWER_DEPTH = 1  # chosen with the offline evaluation (notebook 08)
 
 
 @dataclass(frozen=True)

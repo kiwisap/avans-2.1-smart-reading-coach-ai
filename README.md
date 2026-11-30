@@ -26,6 +26,7 @@ De uitleg in de notebooks is Nederlands, de code is Engels.
 | `05_collaborative_filtering` | Opdracht LU2 (KNN, matrix factorisatie) | Student x materiaal matrix, item KNN, SVD met fold in, tijdsplitsing |
 | `06_hybride_model_training_en_evaluatie` | LU2 04, vorig jaar 04, 05, 06 | Logistische regressie, beslisboom, random forest, gradient boosting en neuraal netwerk vergeleken, GridSearchCV, feature importance, kalibratie, baselines, eerlijkheid per groep |
 | `07_eindmodel_aanbevelingen_en_uitleg` | Opdracht LU2 | Adviezen met uitleg, cold start, wat de docent ziet |
+| `08_optimalisatie_en_tuning` | LU2 04, vorig jaar 05 | Systematische tuning: grid en validatiecurves van het random forest, sweeps van de instellingen rond het model op het echte advies, voor en na de tuning |
 
 De workshops over object detectie (YOLO) heb ik niet gebruikt, omdat er in deze opdracht geen afbeeldingen zitten.
 
@@ -39,6 +40,7 @@ smart-reading-coach-ai/
   models/                 getraind model en metrics.json (gegenereerd)
   notebooks/              de workshops toegepast op de dataset
   reports/figures/        grafieken uit de notebooks
+  reports/tuning/         uitkomsten van de sweeps uit notebook 08
   src/reading_coach/      het Python package met alle logica
     config.py             paden en een paar vaste instellingen
     vocabulary.py         types, genres, talen en interactiescores, geleerd uit de data
@@ -52,13 +54,17 @@ smart-reading-coach-ai/
     hybrid.py             het hybride model (random forest) en het aanbevelen
     explain.py            de redenen en het verhaaltje van Bo
     evaluation.py         tijdsplitsing, ranking metrics en baselines
+    tuning.py             sweeps van de instellingen voor notebook 08
     train.py              alles achter elkaar: opschonen, evalueren, trainen, opslaan
   api/                    FastAPI service voor de koppeling met Fastify
     training.py           hertrainen terwijl de service draait
   tests/                  pytest tests voor cleaning, model en API
   docs/
-    ai-verantwoording.md  probleem, is AI nodig, AI Act, privacy en ethiek
-    koppeling-fastify.md  hoe de Fastify backend het model aanroept
+    ai-verantwoording.md  context, stakeholders, data, is AI nodig, AI Act risicoanalyse, privacy en ethiek
+    architectuur.md       hoe model, API's en data samenwerken, met diagrammen
+    koppeling-fastify.md  het contract tussen de Fastify backend en het model
+    uitlegbaarheid.md     hoe de app het advies uitlegt, en de maatschappelijke kant
+    design-thinking.md    het ontwerpproces en de iteraties
 ```
 
 ## Installeren
@@ -199,14 +205,22 @@ Evaluatie met een tijdsplitsing: per student de oudste 75% van de interacties om
 | Popularity | 0.24 | 0.12 | 0.64 | 0.65 |
 | Rules (first version of the app) | 0.17 | 0.07 | 0.64 | 0.61 |
 | Content based (TF-IDF) | 0.07 | 0.03 | 0.61 | 0.61 |
-| Item KNN | 0.04 | 0.01 | 0.54 | 0.54 |
+| Item KNN | 0.06 | 0.03 | 0.51 | 0.50 |
 | Matrix factorisation (SVD) | 0.16 | 0.08 | 0.61 | 0.58 |
-| **Hybrid model (Random Forest)** | **0.32** | **0.16** | **0.82** | **0.77** |
+| **Hybrid model (Random Forest)** | **0.33** | **0.17** | **0.83** | **0.79** |
 
-Het hybride model zet materialen die een student goed vindt duidelijk hoger dan materialen die hij afwijst (AUC 0.82 tegen
-0.64 voor de regels) en wint ook in de top 5 uit de hele catalogus. De synoniemen uit de wordnet brachten de hitrate@5 van
-0.28 naar 0.32, voor een iets lagere AUC (0.83 naar 0.82). De student ziet alleen de top 5, dus ik houd ze. In notebook 06
-staat de uitleg bij deze cijfers. Na elke training staan de actuele cijfers in `models/metrics.json`.
+Het hybride model zet materialen die een student goed vindt duidelijk hoger dan materialen die hij afwijst (AUC 0.83 tegen
+0.64 voor de regels) en wint ook in de top 5 uit de hele catalogus: voor een derde van de studenten zit er in de top 5 een
+titel die ze later echt goed vonden. In notebook 06 staat de uitleg bij deze cijfers.
+
+**Tuning (notebook 08).** Eerst de hyperparameters van het random forest (een grid over diepte en bladgrootte, en een
+validatiecurve voor het aantal bomen), daarna de instellingen rond het model, één voor één, gemeten op het advies dat de
+student echt ziet: het aantal buren van item KNN, de drempel voor het uitbreiden van interesses, de diepte van de
+synoniemen, de sterkte van de variatiestap en het niveaufilter. Tegenover een random forest met standaardinstellingen,
+zonder variatiestap en zonder synoniemen ging de hitrate@5 van 0.25 naar 0.33, en lijken de vijf titels in een advies
+ongeveer een derde minder op elkaar.
+
+Na elke training staan de actuele cijfers in `models/metrics.json`.
 
 ## API
 
@@ -223,20 +237,33 @@ heeft alleen de backend toegang (header `X-API-Key`). Zie [docs/koppeling-fastif
 
 ## LU2 checklist
 
+Per criterium van de twee rubrics waar het in dit project te vinden is.
+
+**Data science levenscyclus (CGI)**
+
+| Criterium | Waar |
+| --- | --- |
+| Business understanding en data collection | `docs/ai-verantwoording.md`: context en maatschappelijke relevantie, stakeholders, succescriteria, data, is AI nodig, EU AI Act classificatie en risicoanalyse, privacy, ethiek |
+| Exploratory data analysis en dataprocessing | Notebook 01 (datakwaliteit, cleaning met verantwoording, univariaat, bivariaat, chi-kwadraat, betrouwbaarheidsinterval, trends in de tijd), notebook 02 (PCA, t-SNE, UMAP, segmenten), notebook 03 (NLP) |
+| Model training en evaluation | Notebook 04 en 05 (deelmodellen), notebook 06 (vijf modellen vergeleken, AUC, ranking metrics, baselines, kalibratie, eerlijkheid per groep, kritische conclusie), notebook 07 (eindresultaat) |
+| Model optimization en performance tuning | Notebook 08 (grid met heatmaps, validatiecurve, sweeps met grafieken, voor en na) |
+
+**Advies, model deployment en human centered AI design (presentatie)**
+
+| Criterium | Waar |
+| --- | --- |
+| Technische integratie van het AI model | `docs/architectuur.md` (diagrammen en keuzes), `docs/koppeling-fastify.md` (contract), `api/` |
+| Gebruikersgericht ontwerp volgens design thinking | `docs/design-thinking.md` |
+| Uitlegbaarheid en maatschappelijke relevantie | `docs/uitlegbaarheid.md`, `explain.py`, `/api/model`, notebook 06 en 07 |
+
+**De opdracht zelf**
+
 | Onderdeel uit de opdracht | Waar |
 | --- | --- |
-| Relevant probleem definiëren | `docs/ai-verantwoording.md` |
 | Dataset van de opdrachtgever gebruiken | `data/raw`, notebook 01 |
 | Veilige en privacyvriendelijke omgeving | Lokale venv, data niet in git, dataminimalisatie (`docs/ai-verantwoording.md`) |
-| EDA: verkennen, opschonen, analyseren | Notebook 01, 02, 03 |
-| Relevante variabelen kiezen | Notebook 01 (bivariaat), notebook 06 (feature importance) |
-| Model trainen en optimaliseren | Notebook 06 (vergelijking en GridSearchCV), notebook 07 |
-| Is AI de juiste tool? | Notebook 06 (vergelijking met regels), `docs/ai-verantwoording.md` |
-| Risicoclassificatie EU AI Act | `docs/ai-verantwoording.md` |
-| Ethisch kader | `docs/ai-verantwoording.md` |
-| Integratie in de webapplicatie | `api/`, `docs/koppeling-fastify.md` |
-| Human centered: uitleg en menselijke regie | `explain.py`, `/api/model`, notebook 07 |
 | Profiel analyseren, vergelijken, 3 tot 5 adviezen, uitleg | `hybrid.py`, `explain.py`, notebook 07 |
+| Integratie in de webapplicatie | `api/`, `docs/architectuur.md` |
 
 ## Beperkingen en volgende stappen
 

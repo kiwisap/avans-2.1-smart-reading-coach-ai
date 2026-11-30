@@ -1,6 +1,72 @@
 {
+  "evaluation": [
+    {
+      "method": "Random",
+      "precision@5": 0.01,
+      "recall@5": 0.021,
+      "ndcg@5": 0.017,
+      "hitrate@5": 0.037,
+      "auc_test_interactions": 0.499,
+      "auc_per_student": 0.484
+    },
+    {
+      "method": "Popularity",
+      "precision@5": 0.047,
+      "recall@5": 0.132,
+      "ndcg@5": 0.121,
+      "hitrate@5": 0.235,
+      "auc_test_interactions": 0.637,
+      "auc_per_student": 0.649
+    },
+    {
+      "method": "Rules (first version of the app)",
+      "precision@5": 0.035,
+      "recall@5": 0.116,
+      "ndcg@5": 0.069,
+      "hitrate@5": 0.173,
+      "auc_test_interactions": 0.643,
+      "auc_per_student": 0.608
+    },
+    {
+      "method": "Content based (TF-IDF)",
+      "precision@5": 0.015,
+      "recall@5": 0.034,
+      "ndcg@5": 0.028,
+      "hitrate@5": 0.074,
+      "auc_test_interactions": 0.607,
+      "auc_per_student": 0.608
+    },
+    {
+      "method": "Item KNN",
+      "precision@5": 0.012,
+      "recall@5": 0.033,
+      "ndcg@5": 0.02,
+      "hitrate@5": 0.062,
+      "auc_test_interactions": 0.506,
+      "auc_per_student": 0.502
+    },
+    {
+      "method": "Matrix factorisation (SVD)",
+      "precision@5": 0.032,
+      "recall@5": 0.11,
+      "ndcg@5": 0.082,
+      "hitrate@5": 0.16,
+      "auc_test_interactions": 0.612,
+      "auc_per_student": 0.584
+    },
+    {
+      "method": "Hybrid model (Random Forest)",
+      "precision@5": 0.067,
+      "recall@5": 0.222,
+      "ndcg@5": 0.156,
+      "hitrate@5": 0.309,
+      "auc_test_interactions": 0.828,
+      "auc_per_student": 0.782
+    }
+  ],
+  "catalog_coverage_top5": 0.411,
   "model_version": "2.1.0",
-  "trained_at": "2026-11-26T22:45:42+00:00",
+  "trained_at": "2026-11-30T15:11:31+00:00",
   "catalog_source": "mongodb",
   "materials": 275,
   "students": 100,
@@ -15,19 +81,19 @@
     "geliket": 5.0
   },
   "feature_importance": {
-    "level_distance": 0.1388,
-    "genre_match": 0.1187,
-    "popularity": 0.1085,
-    "type_match": 0.1084,
-    "level_diff": 0.096,
-    "history_sim": 0.079,
-    "time_ratio_log": 0.0731,
-    "interest_sim": 0.0652,
-    "interest_hits": 0.0648,
-    "complexity_score": 0.0518,
-    "cf_knn": 0.0442,
-    "avg_rating": 0.0258,
-    "fits_time": 0.0236,
-    "language_match": 0.0021
+    "level_distance": 0.1386,
+    "genre_match": 0.1177,
+    "type_match": 0.109,
+    "popularity": 0.1077,
+    "level_diff": 0.1034,
+    "history_sim": 0.0824,
+    "time_ratio_log": 0.0753,
+    "interest_sim": 0.0685,
+    "interest_hits": 0.0664,
+    "complexity_score": 0.0538,
+    "avg_rating": 0.0272,
+    "fits_time": 0.0251,
+    "cf_knn": 0.0234,
+    "language_match": 0.0014
   }
 }

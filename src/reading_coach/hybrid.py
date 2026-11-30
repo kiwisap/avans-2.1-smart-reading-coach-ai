@@ -69,10 +69,11 @@ class Recommendation:
 @dataclass
 class HybridRecommender:
     classifier: ClassifierMixin = field(default_factory=default_classifier)
-    knn_neighbours: int = 20
+    knn_neighbours: int = 10  # chosen with the offline evaluation (notebook 08)
     max_level_gap: float = 1.0
     diversity: float = 0.25
     narrower_depth: int = NARROWER_DEPTH
+    interest_min_lift: float = 2.0
     materials: pd.DataFrame = field(init=False)
     vocabulary: Vocabulary = field(init=False)
     synonyms: dict[str, list[Related]] = field(init=False)
@@ -106,7 +107,7 @@ class HybridRecommender:
             catalog_themes(self.materials),
             narrower_depth=self.narrower_depth,
         )
-        self.content = ContentModel().fit(self.materials, as_terms(self.synonyms))
+        self.content = ContentModel(interest_min_lift=self.interest_min_lift).fit(self.materials, as_terms(self.synonyms))
         self.item_similarity = self.content.item_similarity()
         codes = self.materials["catalog_code"].tolist()
         matrix = user_item_matrix(interactions, codes, students["student_id"].tolist())

@@ -1,0 +1,5 @@
+knn_neighbours,precision@5,recall@5,ndcg@5,hitrate@5,auc_test_interactions,auc_per_student,advice_hitrate@5,advice_precision@5,similarity_within_advice,catalog_coverage
+5,0.067,0.224,0.16,0.309,0.829,0.783,0.309,0.067,0.017,0.393
+10,0.072,0.241,0.169,0.333,0.827,0.789,0.333,0.072,0.017,0.404
+20,0.069,0.241,0.162,0.333,0.826,0.78,0.333,0.072,0.016,0.396
+40,0.057,0.193,0.142,0.284,0.828,0.787,0.272,0.057,0.018,0.36

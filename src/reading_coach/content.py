@@ -31,7 +31,7 @@ class InterestExpander:
     """
 
     min_count: int = 1
-    min_lift: float = 1.5  # chosen with the offline evaluation (train.py)
+    min_lift: float = 2.0  # chosen with the offline evaluation (notebook 08)
     max_terms: int = 6
     theme_stems: list[set[str]] = field(init=False)
     text_stems: list[set[str]] = field(init=False)
@@ -104,6 +104,7 @@ class ContentModel:
     min_df: int = 1
     max_df: float = 0.5
     ngram_range: tuple[int, int] = (1, 2)
+    interest_min_lift: float = 2.0  # see InterestExpander.min_lift
     vectorizer: TfidfVectorizer = field(init=False)
     matrix: sparse.csr_matrix = field(init=False)
     codes: list[str] = field(init=False)
@@ -120,7 +121,7 @@ class ContentModel:
         self.codes = materials["catalog_code"].tolist()
         self.index = {code: position for position, code in enumerate(self.codes)}
         self.stem_sets = [set(document.split()) for document in documents]
-        self.expander = InterestExpander().fit(materials, self.stem_sets, synonyms)
+        self.expander = InterestExpander(min_lift=self.interest_min_lift).fit(materials, self.stem_sets, synonyms)
         return self
 
     # Vectors

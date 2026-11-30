@@ -15,6 +15,7 @@ RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
 MODELS_DIR = PROJECT_ROOT / "models"
 FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
+TUNING_DIR = PROJECT_ROOT / "reports" / "tuning"
 
 RAW_DATASET = RAW_DIR / "leescatalogus_recommender.xlsx"
 MATERIALS_CSV = PROCESSED_DIR / "materials.csv"
