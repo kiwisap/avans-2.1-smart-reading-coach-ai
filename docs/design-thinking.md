@@ -4,13 +4,13 @@ Dit document beschrijft hoe de gebruiker het ontwerp van Smart Reading Coach hee
 design thinking: empathize, define, ideate, prototype en test. Het is een levend document: na elke testronde komt er een
 iteratie bij.
 
-> **Nog invullen voor de presentatie.** Waar `[invullen]` staat, horen echte gegevens uit gesprekken of tests met
-> gebruikers: wie, wanneer, wat ze zeiden. Verzin hier niets; een rubric beoordelaar vraagt ernaar.
+> **Over de kolom *Effect*.** Die laat zien dat een wijziging werkt zoals bedoeld, met de test die dat controleert. Of
+> gebruikers het ook beter vinden, moet de test met echte gebruikers in hoofdstuk 7 uitwijzen.
 
 ## 1. Empathize: wie zijn de gebruikers?
 
 Bronnen: de opdracht van het Lectoraat Digitale Didactiek, de dataset (100 studentprofielen, 2000 interacties), de
-feedback op LU1 en `[invullen: gesprekken of observaties met studenten en docenten, met datum]`.
+feedback op LU1, het feedbackgesprek over het UI/UX ontwerp (LU3) en onze eigen tests tijdens het bouwen.
 
 **Persona 1: Samira, 17, MBO niveau 2, leesniveau 2F.** Leest alleen als het moet. Haakt af bij lange of moeilijke teksten.
 Houdt van verhalen over vriendschap en van sport. Zit veel op haar telefoon.
@@ -61,14 +61,14 @@ Per iteratie: wat er niet goed ging, waar dat vandaan kwam, wat ik heb veranderd
 
 | # | Wat ging er mis? | Aanleiding | Wat is er veranderd | Effect |
 | --- | --- | --- | --- | --- |
-| 1 | Nieuwe studenten kregen meteen een adviespagina zonder profiel, en het profielformulier was saai | `[invullen: bijvoorbeeld feedback LU1 of test met studenten]` | Na registreren een leesprofiel als spel met Bo, stap voor stap, met een knop om het over te slaan | `[invullen]` |
-| 2 | De uitleg bij een advies was een opsomming van kenmerken en las als een formulier | `[invullen]` | Een kort verhaaltje in de stem van Bo, uit dezelfde kenmerken | `[invullen]` |
-| 3 | Gelezen boeken bleven in het advies staan, het advies voelde statisch | `[invullen]` | Titels op de leeslijst komen nooit meer in het advies; het advies verandert met wat de student doet | `[invullen]` |
-| 4 | Er was weinig reden om terug te komen | `[invullen]` | Veren en badges; na het lezen vraagt Bo om sterren, en die sterren helpen het advies voor vergelijkbare studenten | `[invullen]` |
-| 5 | Het profielpaneel werd te vol: niet meer duidelijk wat waar stond | `[invullen]` | Instellingen in een tweede paneel, "Over Bo" en "Over de app" inklapbaar en als kleine footer | `[invullen]` |
-| 6 | Studenten konden zichzelf aan een docent koppelen, dat gaf verwarring | `[invullen]` | Docenten koppelen zichzelf aan studenten; de student ziet alleen wie gekoppeld is | `[invullen]` |
+| 1 | Nieuwe studenten kregen meteen een adviespagina zonder profiel, en het profielformulier was saai | Feedbackgesprek over het UI/UX ontwerp (LU3): maak het meer een spel. Bo als gids is ons eigen idee | Na registreren een leesprofiel als spel met Bo, stap voor stap, met een knop om het over te slaan (26 november) | Een nieuwe student komt via het spel direct bij een advies, of slaat het over en vult het profiel later in (e2e: `onboarding.spec.ts`) |
+| 2 | De uitleg bij een advies was een opsomming van kenmerken en las als een formulier | Eigen idee | Een kort verhaaltje in de stem van Bo, uit dezelfde kenmerken (26 november) | Elke tip heeft een verhaal van Bo; de losse redenen blijven voor de docent (test: `adviceService.test.ts`) |
+| 3 | Gelezen boeken bleven in het advies staan, het advies voelde statisch | Eigen test tijdens het bouwen | Titels op de leeslijst komen nooit meer in het advies; het advies verandert met wat de student doet | Gelezen titels en titels op de leeslijst komen niet meer terug, ook niet als het model ze voorstelt (tests: `adviceService.test.ts`) |
+| 4 | Er was weinig reden om terug te komen | Feedbackgesprek over het UI/UX ontwerp (LU3): maak het meer een spel | Veren en badges; na het lezen vraagt Bo om sterren, en die sterren helpen het advies voor vergelijkbare studenten (26 november) | Sterren van vergelijkbare studenten tillen een titel op of laten hem weg (tests: `adviceService.test.ts`, `progressService.test.ts`) |
+| 5 | Het profielpaneel werd te vol: niet meer duidelijk wat waar stond | Eigen test tijdens het bouwen | Instellingen in een tweede paneel, "Over Bo" en "Over de app" inklapbaar en als kleine footer (26 november) | Naam, wachtwoord, e-mail en account verwijderen werken vanuit het eigen paneel (e2e: `settings.spec.ts`) |
+| 6 | Studenten konden zichzelf aan een docent koppelen, dat gaf verwarring | Eigen test tijdens het bouwen | Docenten koppelen zichzelf aan studenten; de student ziet alleen wie gekoppeld is (26 november) | Een docent ziet alleen gekoppelde studenten, de student ziet wie hem volgt (tests: `teacherService.test.ts`, e2e: `teacher.spec.ts`) |
 | 7 | Interesses als *kunstmatige intelligentie* vonden geen materiaal, omdat de catalogus *AI* zegt | Eigen test met de adviezen uit notebook 07 | Synoniemen geleerd uit een woordenboek (Open Multilingual Wordnet) | Artikelen over AI komen nu in het advies; de hitrate@5 steeg (notebook 08) |
-| 8 | De inlog- en registratiepagina's waren kaal | `[invullen]` | Bo reageert op wat de student invult | `[invullen]` |
+| 8 | De inlog- en registratiepagina's waren kaal | Eigen idee | Bo reageert op wat de student invult (26 november) | De pagina's blijven toegankelijk (e2e: `accessibility.spec.ts`, `auth.spec.ts`); of studenten ze prettiger vinden, volgt uit de test in hoofdstuk 7 |
 | 9 | Een student die inlogde op een docentpagina zag een lege pagina; de navigatie verdween bij scrollen; het instellingenpaneel schokte | Eigen test | Doorsturen naar de catalogus, vaste navigatiebalk, rustigere animatie | Opgelost, e2e test toegevoegd |
 | 10 | Een student die alleen boeken wilde en "voor werk of studie" las, kreeg online artikelen, met uitleg als "dit gaat over rechtsstaat, ik denk dat het goed bij je past" | Eigen test op de live app | Het advies toont alleen de gekozen soorten tekst (zolang er genoeg zijn); Bo noemt een onderwerp alleen als het echt in de tekst staat en zegt het eerlijk als een titel buiten je onderwerpen valt | Alleen boeken in het advies; de prijs (één treffer op de testdata) staat in notebook 08 |
 
